@@ -1,0 +1,13 @@
+---
+
+#Hosts
+hosts:
+gather_facts: true
+
+#Vars
+#vars
+
+#Tasks
+tasks:
+
+...

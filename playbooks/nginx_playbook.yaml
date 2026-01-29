@@ -1,0 +1,29 @@
+---
+- name: Install Nginx
+
+  #Hosts
+  hosts: ubuntu
+  gather_facts: true
+  become: true
+  become_user: root
+
+  #Vars
+  #vars
+
+  #Tasks
+  tasks:
+   - name: Check if host is up
+     ping:
+     register: ping_result
+   - name: Install Nginx
+     command:
+      cmd: apt install nginx -y
+     when: ping_result is succeeded
+   - name: Check Installed Packages
+     package_facts:
+       manager: auto
+   - name: print facts when nginx is installed
+     debug:
+       msg: "{{ ansible_facts.packages['nginx'] | length }} versions of Nginx are installed"
+     when: "'nginx' in ansible_facts.packages"
+...

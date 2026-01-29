@@ -1,0 +1,9 @@
+[control]
+Asipes-Ubuntu-1 ansible_connection=local
+
+[ubuntu]
+Asipes-Ubuntu-[1:3]
+Asipes-Ubuntu-[1:3]
+
+[linux:children]
+ubuntu

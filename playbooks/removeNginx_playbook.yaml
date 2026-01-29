@@ -1,0 +1,22 @@
+---
+- name: Install Nginx
+
+  #Hosts
+  hosts: ubuntu
+  gather_facts: true
+  become: true
+  become_user: root
+
+  #Vars
+  #vars
+
+  #Tasks
+  tasks:
+   - name: Check if host is up
+     ping:
+     register: ping_result
+   - name: Purge Nginx
+     command:
+      cmd: apt purge nginx
+     when: ping_result is succeeded
+...

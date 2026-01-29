@@ -1,0 +1,22 @@
+---
+- name: Configure MOTD
+
+  #Hosts
+  hosts: ubuntu
+  gather_facts: true
+  become: true
+  become_user: root
+
+  #Vars
+  #vars
+
+  #Tasks
+  tasks:
+   - name: Change MOTD
+     copy:
+       src: ~/ansible/playbooks/files/motd
+       dest: /etc/motd
+       owner: root
+       group: root
+       mode: 755
+...
